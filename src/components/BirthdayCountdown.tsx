@@ -1,9 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { CalendarPlus, Check } from 'lucide-react';
-
-interface BirthdayCountdownProps {
-  recipientName: string;
-}
+import React, { useEffect, useState } from 'react';
 
 interface CountdownParts {
   days: number;
@@ -22,11 +17,7 @@ const TARGET_MINUTE = 0;
 function getNextTargetDate(now: Date): Date {
   const year = now.getFullYear();
   const candidate = new Date(year, TARGET_MONTH, TARGET_DAY, TARGET_HOUR, TARGET_MINUTE, 0, 0);
-  // If we're on January 12 after 9:00 AM, treat today as celebration day; otherwise advance to next year
-  if (
-    now.getMonth() === TARGET_MONTH &&
-    now.getDate() === TARGET_DAY
-  ) {
+  if (now.getMonth() === TARGET_MONTH && now.getDate() === TARGET_DAY) {
     return candidate;
   }
   if (candidate.getTime() <= now.getTime()) {
@@ -74,21 +65,8 @@ function pad2(n: number): string {
   return String(n).padStart(2, '0');
 }
 
-function formatIcsDateLocal(d: Date): string {
-  return (
-    d.getFullYear() +
-    pad2(d.getMonth() + 1) +
-    pad2(d.getDate()) +
-    'T' +
-    pad2(d.getHours()) +
-    pad2(d.getMinutes()) +
-    pad2(d.getSeconds())
-  );
-}
-
-export const BirthdayCountdown: React.FC<BirthdayCountdownProps> = ({ recipientName }) => {
+export const BirthdayCountdown: React.FC = () => {
   const [countdown, setCountdown] = useState<CountdownParts>(() => computeCountdown(new Date()));
-  const [saved, setSaved] = useState(false);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -96,47 +74,6 @@ export const BirthdayCountdown: React.FC<BirthdayCountdownProps> = ({ recipientN
     }, 1000);
     return () => window.clearInterval(id);
   }, []);
-
-  const titleLabel = useMemo(() => {
-    return recipientName.trim() ? `${recipientName.trim()}’s Birthday` : 'Birthday Celebration';
-  }, [recipientName]);
-
-  const handleSaveCalendar = () => {
-    const target = getNextTargetDate(new Date());
-    const end = new Date(target.getTime() + 60 * 60 * 1000);
-    const stamp = formatIcsDateLocal(new Date());
-    const startStr = formatIcsDateLocal(target);
-    const endStr = formatIcsDateLocal(end);
-    const summary = titleLabel.replace(/[\r\n,]/g, ' ');
-
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Birthday Celebration//EN',
-      'BEGIN:VEVENT',
-      `UID:birthday-${target.getFullYear()}-01-12-0900@celebration`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART:${startStr}`,
-      `DTEND:${endStr}`,
-      `SUMMARY:${summary}`,
-      'DESCRIPTION:Save the date for the birthday celebration at 9:00 AM!',
-      'END:VEVENT',
-      'END:VCALENDAR',
-    ].join('\r\n');
-
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `birthday-january-12-${target.getFullYear()}.ics`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    setSaved(true);
-    window.setTimeout(() => setSaved(false), 2400);
-  };
 
   const units = [
     { label: 'Days', value: String(countdown.days) },
@@ -183,24 +120,6 @@ export const BirthdayCountdown: React.FC<BirthdayCountdownProps> = ({ recipientN
           ))}
         </div>
       )}
-
-      <button
-        type="button"
-        onClick={handleSaveCalendar}
-        className="mt-0.5 inline-flex min-h-[40px] cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs text-[#fff4e0] backdrop-blur-sm transition-colors hover:border-[#ffc971]/50 hover:bg-[#ffc971]/12 hover:text-[#ffc971] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc971]"
-      >
-        {saved ? (
-          <>
-            <Check className="h-3.5 w-3.5 text-[#7ee081]" />
-            <span>Saved to calendar</span>
-          </>
-        ) : (
-          <>
-            <CalendarPlus className="h-3.5 w-3.5 text-[#ffc971]" />
-            <span>Add to calendar</span>
-          </>
-        )}
-      </button>
     </section>
   );
 };

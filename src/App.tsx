@@ -819,7 +819,7 @@ export default function App() {
         )}
 
         {/* Save-the-date countdown keepsake */}
-        <BirthdayCountdown recipientName={recipientName} />
+        <BirthdayCountdown />
       </main>
 
       <PersonalizeModal
