@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+:root {
+  --bg1: #2a1450;
+  --bg2: #07030f;
+  --text: #fff4e0;
+  --accent: #ffc971;
+  --rose: #ff8fab;
+  --muted: #c4b5e6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 25%, var(--bg1), var(--bg2) 75%);
+  color: var(--text);
+  font-family: 'Poppins', system-ui, sans-serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.font-script {
+  font-family: 'Great Vibes', 'Brush Script MT', cursive;
+}
+
+.font-amiri {
+  font-family: 'Amiri', serif;
+}
+
+.birthday-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #ffe3a3 0%,
+    #ffc971 30%,
+    #fff4e0 48%,
+    #ff8fab 72%,
+    #ffe3a3 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 201, 113, 0.35));
+  animation: text-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes text-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cake-glow {
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.44), rgba(255, 140, 80, 0.14) 45%, transparent 68%);
+  animation: aura-breathe 4.2s ease-in-out infinite;
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.08);
+  }
+}
+
+.cake-float {
+  animation: cake-float 4.8s ease-in-out infinite;
+}
+
+@keyframes cake-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s linear;
+}
+
+.flame-inner {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flick 0.4s infinite alternate ease-in-out;
+}
+
+.blowing .flame-inner {
+  animation-duration: 0.1s;
+}
+
+@keyframes flick {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  to {
+    transform: scale(0.92, 1.1) rotate(3deg);
+  }
+}
+
+.ember {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ember-rise var(--ember-dur, 2.2s) ease-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--ember-dx, 6px), -48px) scale(0.2);
+  }
+}
+
+.smoke {
+  opacity: 0;
+}
+
+.smoke.go {
+  animation: rise 2.4s ease-out forwards;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70px) scale(2.2);
+  }
+}
+
+.hint-pulse {
+  animation: hint-pulse 1.8s infinite;
+}
+
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.note-float {
+  animation: note-drift 6.5s ease-in-out infinite;
+}
+
+@keyframes note-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.note-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.note-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 227, 163, 0.1) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: sheen-sweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen-sweep {
+  0%,
+  65% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.digit-tick {
+  animation: digit-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes digit-pop {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-5px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.countdown-reveal {
+  animation: countdown-enter 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes countdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sparkle-spin {
+  animation: sparkle-rotate 10s linear infinite;
+}
+
+@keyframes sparkle-rotate {
+  0%,
+  100% {
+    transform: rotate(-8deg) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: rotate(8deg) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(ellipse 60% 45% at 22% 18%, rgba(255, 143, 171, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 78% 72%, rgba(110, 198, 255, 0.1), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 52% 42%, rgba(255, 201, 113, 0.1), transparent 65%);
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.06) translate3d(-12px, 8px, 0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-gradient-text,
+  .cake-glow,
+  .cake-float,
+  .flame-inner,
+  .ember,
+  .hint-pulse,
+  .note-float,
+  .note-shimmer::after,
+  .digit-tick,
+  .countdown-reveal,
+  .sparkle-spin,
+  .bg-aurora {
+    animation: none;
+  }
+}
+

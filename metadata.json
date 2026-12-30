@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Celebration",
+  "description": "An interactive birthday celebration website with a candlelit cake, blow-out interaction, fireworks, confetti, and a personalized birthday note.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
